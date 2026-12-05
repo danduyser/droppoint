@@ -1,0 +1,2787 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14191c"><title>DropPoint — Simple Man Studios</title><link rel="manifest" href="manifest.webmanifest"><style>
+:root{color-scheme:dark;--bg:#101416;--panel:#1a2226;--line:#344148;--muted:#a2afb4;--ink:#f3f4ef;--accent:#d7ff58;--warn:#f0bd83}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:22px 18px 90px}header{display:flex;align-items:center;gap:12px;margin-bottom:24px}header svg{width:42px;flex:none}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-1px;line-height:1.1}h2{font-size:25px;letter-spacing:-.7px}h3{font-size:18px}small,.muted{color:var(--muted)}.eyebrow{font:600 11px/1.4 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}.stamp{margin-left:auto;text-align:right;font-size:11px;color:var(--accent)}.segments{display:flex;gap:5px;background:#1b2225;border:1px solid var(--line);border-radius:10px;padding:4px;margin:8px 0 18px}.segments button{flex:1;padding:10px 5px;min-height:44px;border:none;font-size:12px;background:transparent;color:var(--muted)}.segments button.active{background:#34413b;color:var(--accent);box-shadow:inset 0 0 0 1px #53634b}button,select,input{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:#202a2e;min-height:44px;padding:9px 12px}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#19210e;border:none;width:100%;font-weight:800;min-height:51px}.secondary{width:100%}.panel{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;margin:12px 0}.stack{display:grid;gap:10px}.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px;min-width:0}.field select{width:100%;min-width:0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12px;min-height:34px;padding:6px 9px;border-radius:6px}.chip.on{color:var(--accent);border-color:#8aab4d;background:#2d3b28}.chip.ban{color:var(--warn);border-color:#a78158}.accent{color:var(--accent)}.warn{color:var(--warn)}.radar{height:106px;width:100%;display:block}.target{text-align:center;padding:12px 0 18px}.target h2{font-size:clamp(28px,7vw,43px);color:var(--accent);line-height:1.1;margin:8px 0}.legendcard{background:#222d32;border:1px solid var(--line);border-radius:9px;padding:12px}.legendcard strong{font-size:21px;display:block;color:var(--accent);overflow-wrap:anywhere}.tag{display:inline-block;border:1px solid var(--line);padding:3px 7px;border-radius:5px;font-size:11px;margin:3px 3px 0 0;color:#c4d0d4}.tag.good{color:var(--accent);border-color:#556b36}.line{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.poi{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line);padding:7px 0}.poi span{flex:1;min-width:0}.poi button{min-width:42px;padding:5px;font-size:17px}.poi button.on{color:var(--accent);border-color:#a8c94d}.poi button.ban{color:var(--warn);border-color:#a78158}.nav{position:fixed;bottom:0;left:0;right:0;background:#151b1eee;border-top:1px solid var(--line);backdrop-filter:blur(12px);padding:8px 12px max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px;z-index:5}.nav button{flex:1;max-width:180px;border:0;background:transparent;color:var(--muted);font-size:12px;min-height:50px}.nav button span{display:block;font-size:20px;line-height:1.1}.nav button.active{color:var(--accent);background:#26332a}.hint{font-size:13px;color:var(--muted)}a{color:var(--accent)}details summary{cursor:pointer;font-weight:650;min-height:35px}ul{padding-left:20px;margin:6px 0}li{margin:4px 0}.count{font-variant-numeric:tabular-nums}.notice{border-left:2px solid var(--warn);padding-left:10px;font-size:13px}.empty{padding:12px 0;color:var(--warn)}@media(max-width:390px){main{padding:15px 12px 85px}.grid{gap:7px}.panel{padding:12px}.segments button{font-size:11px}.stamp{font-size:10px}}
+</style></head><body><main><header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z" stroke="#d7ff58" stroke-width="1.5" fill="none"/><path d="M13 15 24 37 35 15 24 21Z" fill="#d7ff58"/></svg><div><h1>DROPPOINT.</h1><div class="eyebrow">Simple Man Studios / 001</div></div><div class="stamp">S31 / CIPHER<br><small>V0.3 · BETA</small></div></header><div class="eyebrow">Session type</div><div id="modes" class="segments" aria-label="Session type"></div><div id="app"></div></main><nav id="nav" class="nav" aria-label="App navigation"></nav><script id="ledger" type="application/json">{
+  "schema_version": "0.2",
+  "as_of": "2026-12-04",
+  "coverage": {
+    "start": "2026-01-05",
+    "last_legend_hotfix_found": "2026-11-25",
+    "status": "full_roster_qualitative_baseline_partial_numeric_history",
+    "limitations": [
+      "Selected composition-relevant changes, not exhaustive patch extraction or a full current ability database.",
+      "Earlier hotfixes and unchanged pre-window mechanics may be missing.",
+      "Reworks require invalidating legacy fields even if the patch does not provide a replacement number; null means unknown.",
+      "Upgrade summaries are not a complete or independently verified current tree.",
+      "No current pick-rate or win-rate dataset; no live app integration.",
+      "Qualitative baseline covers all 28 legends; detailed game-file values and complete upgrade trees have not been imported or reconciled."
+    ],
+    "roster_baseline_count": 28,
+    "legends_with_historical_events": 23,
+    "baseline_only_legends": [
+      "Bangalore",
+      "Caustic",
+      "Horizon",
+      "Mirage",
+      "Sparrow"
+    ]
+  },
+  "merge_policy": "Sort by effective date, not publication date. Apply latest explicit value per legend and field; retain unrelated fields. Reworks invalidate replaced mechanics; null invalidates a previous value. Review dependent pairings whenever relevant fields change. Do not assume missing fields are unchanged without baseline verification.",
+  "sources": {
+    "27.1": {
+      "published": "2026-01-05",
+      "effective": "2026-01-06",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/winter-wipeout-event"
+    },
+    "28.0": {
+      "published": "2026-02-09",
+      "effective": "2026-02-10",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/breach-patch-notes"
+    },
+    "28.1": {
+      "published": "2026-03-23",
+      "effective": "2026-03-24",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/aftershock-event"
+    },
+    "29.0": {
+      "published": "2026-05-04",
+      "effective": "2026-05-05",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/overclocked-patch-notes"
+    },
+    "29.1": {
+      "published": "2026-06-22",
+      "effective": "2026-06-23",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/overclocked-midseason-patch-notes"
+    },
+    "29.1-hotfix": {
+      "published": "2026-08-03",
+      "effective": "2026-07-02",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-patch-notes"
+    },
+    "30.0": {
+      "published": "2026-08-03",
+      "effective": "2026-08-04",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-patch-notes"
+    },
+    "30-hotfix-0825": {
+      "published": "2026-09-14",
+      "effective": "2026-08-25",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-midseason-patch-notes"
+    },
+    "30.1": {
+      "published": "2026-09-14",
+      "effective": "2026-09-15",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/marked-midseason-patch-notes"
+    },
+    "30-hotfix-1001": {
+      "published": "2026-11-02",
+      "effective": "2026-10-01",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/cipher-patch-notes"
+    },
+    "31.0": {
+      "published": "2026-11-02",
+      "effective": "2026-11-03",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/cipher-patch-notes"
+    },
+    "31-hotfix-1104": {
+      "published": null,
+      "effective": "2026-11-04",
+      "url": "https://forums.ea.com/category/apex-legends-en/blog/apex-legends-game-info-hub-en/"
+    },
+    "31-hotfix-1110": {
+      "published": "2026-11-10",
+      "effective": "2026-11-10",
+      "url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-latest-update-1011/13863420"
+    },
+    "31-hotfix-1118": {
+      "published": "2026-11-18",
+      "effective": "2026-11-18",
+      "url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-latest-update-18-11-2026/13885172"
+    },
+    "31-hotfix-1125": {
+      "published": "2026-11-25",
+      "effective": "2026-11-25",
+      "url": "https://forums.ea.com/blog/apex-legends-game-info-hub-en/apex-legends-latest-update---11-252026/13898085"
+    },
+    "29-hotfix-0529": {
+      "published": "2026-06-22",
+      "effective": "2026-05-29",
+      "url": "https://www.ea.com/games/apex-legends/apex-legends/news/overclocked-midseason-patch-notes"
+    }
+  },
+  "events": [
+    {
+      "patch": "27.1",
+      "legend": "Octane",
+      "field": "tactical_reuse_s",
+      "value": 0.7,
+      "effective_date": "2026-01-06",
+      "supersedes": null
+    },
+    {
+      "patch": "27.1",
+      "legend": "Octane",
+      "field": "tactical_sprint_healing",
+      "value": true,
+      "effective_date": "2026-01-06",
+      "supersedes": null
+    },
+    {
+      "patch": "27.1",
+      "legend": "Octane",
+      "field": "ultimate_charges",
+      "value": 2,
+      "effective_date": "2026-01-06",
+      "supersedes": null
+    },
+    {
+      "patch": "27.1",
+      "legend": "Octane",
+      "field": "ultimate_immediate_use",
+      "value": true,
+      "effective_date": "2026-01-06",
+      "supersedes": null
+    },
+    {
+      "patch": "27.1",
+      "legend": "Octane",
+      "field": "upgrades_summary",
+      "value": "Thick Skin, Squad Rush, Daredevil, Triple Jump",
+      "effective_date": "2026-01-06",
+      "supersedes": null
+    },
+    {
+      "patch": "27.1",
+      "legend": "Newcastle",
+      "field": "tactical_shield_speed",
+      "value": 250,
+      "effective_date": "2026-01-06",
+      "supersedes": null
+    },
+    {
+      "patch": "27.1",
+      "legend": "Newcastle",
+      "field": "upgrades_summary",
+      "value": "Stronghold moved; Ready To Rumble and Defensive Line added",
+      "effective_date": "2026-01-06",
+      "supersedes": null
+    },
+    {
+      "patch": "27.1",
+      "legend": "Revenant",
+      "field": "tactical_max_charge_s",
+      "value": 1.7,
+      "effective_date": "2026-01-06",
+      "supersedes": null
+    },
+    {
+      "patch": "27.1",
+      "legend": "Revenant",
+      "field": "ultimate_deploy_s",
+      "value": 2.2,
+      "effective_date": "2026-01-06",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Fuse",
+      "field": "ultimate_mechanic",
+      "value": "Mortar with secondary explosive spread; aimed mode penetrates up to 13 m of cover",
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Fuse",
+      "field": "tactical_initial_damage",
+      "value": 15,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Fuse",
+      "field": "tactical_explosion_delay_s",
+      "value": 1,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Fuse",
+      "field": "upgrade_reignition_damage_per_second",
+      "value": 2,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Fuse",
+      "field": "upgrade_reignition_level",
+      "value": 3,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Fuse",
+      "field": "knuckle_jump_base",
+      "value": false,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Catalyst",
+      "field": "ultimate_length_change_m",
+      "value": 5,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Catalyst",
+      "field": "ultimate_enemy_debuff_s",
+      "value": 5,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Catalyst",
+      "field": "ultimate_horizontal_toggle",
+      "value": true,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Catalyst",
+      "field": "ultimate_crosses_doors_and_protective_domes",
+      "value": true,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Bloodhound",
+      "field": "ultimate_mechanic",
+      "value": "Beast of the Hunt",
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Bloodhound",
+      "field": "ultimate_cooldown_s",
+      "value": 150,
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.0",
+      "legend": "Bloodhound",
+      "field": "tactical_scan_summary",
+      "value": "Four-second scan, two seconds full body",
+      "effective_date": "2026-02-10",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Gibraltar",
+      "field": "tactical_cooldown_s",
+      "value": 13,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Gibraltar",
+      "field": "ultimate_radius_change_pct",
+      "value": 20,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Gibraltar",
+      "field": "passive_sprint_boost",
+      "value": true,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Gibraltar",
+      "field": "upgrades_summary",
+      "value": "Thunder Dome, Healing Dome, Triple Bombardment options",
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Wraith",
+      "field": "ultimate_cooldown_s",
+      "value": 90,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Wraith",
+      "field": "upgrade_phase_dome",
+      "value": true,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Wraith",
+      "field": "upgrade_phase_jumper",
+      "value": true,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Wattson",
+      "field": "tactical_fence_damage",
+      "value": 35,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Wattson",
+      "field": "tactical_deploy_s",
+      "value": 0.5,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Wattson",
+      "field": "tactical_hardlight_reinforcement",
+      "value": true,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "28.1",
+      "legend": "Wattson",
+      "field": "ultimate_hardlight_reinforcement",
+      "value": true,
+      "effective_date": "2026-03-24",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Axle",
+      "field": "tactical_mechanic",
+      "value": "Nitro Gate grants team slide mobility",
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Axle",
+      "field": "ultimate_mechanic",
+      "value": "Kickstart tracking drone displaces enemies",
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Axle",
+      "field": "upgrade_jump_gate_available",
+      "value": true,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Vantage",
+      "field": "tactical_cooldown_s",
+      "value": 17,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Vantage",
+      "field": "passive_tracking_ultimate_bullet_fraction",
+      "value": 0.7,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Vantage",
+      "field": "ultimate_canted_optic",
+      "value": true,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Vantage",
+      "field": "upgrade_herd_tracker",
+      "value": true,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Conduit",
+      "field": "tactical_charges",
+      "value": 2,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Conduit",
+      "field": "tactical_regen_duration_s",
+      "value": 6,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Conduit",
+      "field": "tactical_regen_per_s",
+      "value": 15,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Conduit",
+      "field": "tactical_cooldown_s",
+      "value": 27,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Conduit",
+      "field": "passive_skirmisher_bonus_pct",
+      "value": 5,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Conduit",
+      "field": "upgrade_instant_barrier",
+      "value": true,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Conduit",
+      "field": "upgrade_enduring_barrier",
+      "value": true,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Alter",
+      "field": "tactical_cooldown_s",
+      "value": 25,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Alter",
+      "field": "ultimate_range_m",
+      "value": 250,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Alter",
+      "field": "ultimate_self_recall_s",
+      "value": 3,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Alter",
+      "field": "ultimate_ally_recall_s",
+      "value": 4,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Alter",
+      "field": "ultimate_chase_portal_s",
+      "value": 4,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Alter",
+      "field": "upgrade_void_breacher_speed_pct",
+      "value": 15,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Ash",
+      "field": "passive_cooldown_s",
+      "value": 10,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29.0",
+      "legend": "Ash",
+      "field": "passive_velocity",
+      "value": 450,
+      "effective_date": "2026-05-05",
+      "supersedes": null
+    },
+    {
+      "patch": "29-hotfix-0529",
+      "legend": "Conduit",
+      "field": "tactical_regen_per_s",
+      "value": 10,
+      "effective_date": "2026-05-29",
+      "supersedes": "29.0"
+    },
+    {
+      "patch": "29-hotfix-0529",
+      "legend": "Conduit",
+      "field": "tactical_regen_duration_s",
+      "value": 8,
+      "effective_date": "2026-05-29",
+      "supersedes": "29.0"
+    },
+    {
+      "patch": "29-hotfix-0529",
+      "legend": "Conduit",
+      "field": "tactical_ally_total_regen",
+      "value": 80,
+      "effective_date": "2026-05-29",
+      "supersedes": null
+    },
+    {
+      "patch": "29-hotfix-0529",
+      "legend": "Conduit",
+      "field": "tactical_self_total_regen",
+      "value": 56,
+      "effective_date": "2026-05-29",
+      "supersedes": null
+    },
+    {
+      "patch": "29-hotfix-0529",
+      "legend": "Conduit",
+      "field": "upgrade_instant_barrier_regen_s",
+      "value": 6,
+      "effective_date": "2026-05-29",
+      "supersedes": null
+    },
+    {
+      "patch": "29-hotfix-0529",
+      "legend": "Axle",
+      "field": "tactical_max_world_count",
+      "value": 2,
+      "effective_date": "2026-05-29",
+      "supersedes": null
+    },
+    {
+      "patch": "29-hotfix-0529",
+      "legend": "Axle",
+      "field": "tactical_hp",
+      "value": 100,
+      "effective_date": "2026-05-29",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Ballistic",
+      "field": "tactical_charges",
+      "value": 2,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Ballistic",
+      "field": "tactical_overheat_damage",
+      "value": 50,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Ballistic",
+      "field": "tactical_debuff_s",
+      "value": 15,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Ballistic",
+      "field": "tactical_overheat_scope",
+      "value": "One weapon; can switch weapons to avoid triggering overheat",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Ballistic",
+      "field": "ultimate_team_sprint_boost",
+      "value": true,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Ballistic",
+      "field": "upgrades_summary",
+      "value": "Extra Bullet or Trap Mode; Quiet Time or Killing Time",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Pathfinder",
+      "field": "tactical_charges",
+      "value": 2,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Pathfinder",
+      "field": "tactical_cooldown_s",
+      "value": 20,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Pathfinder",
+      "field": "ultimate_cooldown_s",
+      "value": 120,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Pathfinder",
+      "field": "upgrade_field_research",
+      "value": "All Recon perks",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Pathfinder",
+      "field": "upgrade_ringmaster",
+      "value": "All Controller perks",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Seer",
+      "field": "tactical_hit_delay",
+      "value": "Reduced",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Seer",
+      "field": "tactical_turn_slow",
+      "value": "Present",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Seer",
+      "field": "ultimate_entry_scan_s",
+      "value": 2,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Seer",
+      "field": "ultimate_cloaked_footsteps",
+      "value": true,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Conduit",
+      "field": "tactical_cooldown_s",
+      "value": 30,
+      "effective_date": "2026-06-23",
+      "supersedes": "29.0"
+    },
+    {
+      "patch": "29.1",
+      "legend": "Conduit",
+      "field": "upgrade_enduring_barrier_works_through_ring_damage",
+      "value": false,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Axle",
+      "field": "upgrade_super_slider",
+      "value": "5 second cooldown reduction and one additional in-world gate; no additional charge",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Axle",
+      "field": "ultimate_displacement",
+      "value": "Velocity-dependent arc",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Axle",
+      "field": "tactical_downed_slide",
+      "value": "Limited to gate boost duration",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Mad Maggie",
+      "field": "tactical_cooldown_s",
+      "value": 28,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Mad Maggie",
+      "field": "ultimate_puck_speed_boost",
+      "value": "Sprint only",
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1",
+      "legend": "Valkyrie",
+      "field": "passive_faster_skydive_landing",
+      "value": false,
+      "effective_date": "2026-06-23",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1-hotfix",
+      "legend": "Seer",
+      "field": "upgrade_home_base_level",
+      "value": 3,
+      "effective_date": "2026-07-02",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1-hotfix",
+      "legend": "Seer",
+      "field": "upgrade_home_base_tactical_cooldown_s",
+      "value": 8,
+      "effective_date": "2026-07-02",
+      "supersedes": null
+    },
+    {
+      "patch": "29.1-hotfix",
+      "legend": "Seer",
+      "field": "upgrade_energizing_focus_level",
+      "value": 2,
+      "effective_date": "2026-07-02",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Bloodhound",
+      "field": "ultimate_mechanic",
+      "value": "Allfather’s Cloak; area cloaks entrants, grants movement and threat vision",
+      "effective_date": "2026-08-04",
+      "supersedes": "28.0"
+    },
+    {
+      "patch": "30.0",
+      "legend": "Bloodhound",
+      "field": "ultimate_cooldown_s",
+      "value": null,
+      "effective_date": "2026-08-04",
+      "supersedes": "28.0"
+    },
+    {
+      "patch": "30.0",
+      "legend": "Bloodhound",
+      "field": "ultimate_cloak_area_s",
+      "value": 8,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Bloodhound",
+      "field": "ultimate_cloak_after_exit_s",
+      "value": 12,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Bloodhound",
+      "field": "ultimate_cloak_movement_bonus_pct",
+      "value": 20,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Bloodhound",
+      "field": "ultimate_ring_damage_breaks_cloak",
+      "value": true,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Bloodhound",
+      "field": "tactical_scan_summary",
+      "value": "Three-second full-body scan followed by four snapshots at 1.5-second intervals",
+      "effective_date": "2026-08-04",
+      "supersedes": "28.0"
+    },
+    {
+      "patch": "30.0",
+      "legend": "Bloodhound",
+      "field": "passive_raven_range_m",
+      "value": 400,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Bloodhound",
+      "field": "upgrades_summary",
+      "value": "Hidden Sight, Bird’s Eye, True Predator; Taste of Blood removed",
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Loba",
+      "field": "tactical_equip_s",
+      "value": 0.4,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Loba",
+      "field": "tactical_range_change_pct",
+      "value": 15,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Loba",
+      "field": "ultimate_cooldown_s",
+      "value": 120,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Loba",
+      "field": "upgrade_brand_new_bag",
+      "value": "Purple bags",
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Rampart",
+      "field": "passive_hopup_progress_bonus_pct",
+      "value": 50,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Rampart",
+      "field": "tactical_wall_hp_by_evo",
+      "value": [
+        600,
+        700,
+        800
+      ],
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Rampart",
+      "field": "ultimate_sheila_move_speed",
+      "value": 104,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Rampart",
+      "field": "upgrade_combat_reserve",
+      "value": "Stowed reloads; no red weapon access",
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Valkyrie",
+      "field": "tactical_base_damage",
+      "value": 15,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Valkyrie",
+      "field": "ultimate_height_change_pct",
+      "value": -15,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Valkyrie",
+      "field": "upgrade_eye_in_sky_through_wall_range_m",
+      "value": 100,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Valkyrie",
+      "field": "upgrade_supersonic_launch_reduction_pct",
+      "value": 40,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Axle",
+      "field": "tactical_slide_boost_s",
+      "value": 3,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Axle",
+      "field": "ultimate_affects_allies",
+      "value": true,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Axle",
+      "field": "upgrade_long_haul",
+      "value": true,
+      "effective_date": "2026-08-04",
+      "supersedes": null
+    },
+    {
+      "patch": "30.0",
+      "legend": "Seer",
+      "field": "tactical_turn_slow",
+      "value": "Reduced",
+      "effective_date": "2026-08-04",
+      "supersedes": "29.1"
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Bloodhound",
+      "field": "ultimate_ring_damage_breaks_cloak",
+      "value": false,
+      "effective_date": "2026-08-25",
+      "supersedes": "30.0"
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Bloodhound",
+      "field": "ultimate_cloak_visibility",
+      "value": "Reduced inside dome",
+      "effective_date": "2026-08-25",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Bloodhound",
+      "field": "tactical_scan_summary",
+      "value": "One second longer; snapshots more frequent and fade",
+      "effective_date": "2026-08-25",
+      "supersedes": "30.0"
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Axle",
+      "field": "tactical_initial_speed",
+      "value": 700,
+      "effective_date": "2026-08-25",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Axle",
+      "field": "ultimate_hp",
+      "value": 150,
+      "effective_date": "2026-08-25",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Axle",
+      "field": "ultimate_cooldown_s",
+      "value": 120,
+      "effective_date": "2026-08-25",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Axle",
+      "field": "ultimate_stun_s",
+      "value": 0.25,
+      "effective_date": "2026-08-25",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Axle",
+      "field": "upgrade_jump_gate_available",
+      "value": false,
+      "effective_date": "2026-08-25",
+      "supersedes": "29.0"
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Axle",
+      "field": "upgrade_drone_deployer_cooldown_s",
+      "value": 90,
+      "effective_date": "2026-08-25",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-0825",
+      "legend": "Seer",
+      "field": "tactical_turn_slow",
+      "value": false,
+      "effective_date": "2026-08-25",
+      "supersedes": "30.0"
+    },
+    {
+      "patch": "30.1",
+      "legend": "Bloodhound",
+      "field": "tactical_snapshot_behavior",
+      "value": "Fades faster and disappears more readily when target or snapshot head is visible",
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Conduit",
+      "field": "ultimate_orientation_toggle",
+      "value": true,
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Conduit",
+      "field": "ultimate_activation",
+      "value": "Faster; tighter jammer spacing",
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Conduit",
+      "field": "upgrade_concurrency",
+      "value": "Second barricade within 10 seconds with two fewer jammers",
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Conduit",
+      "field": "upgrade_jammed_up",
+      "value": "25% larger jammer radius and 10-second HUD disruption",
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Fuse",
+      "field": "knuckle_jump_base",
+      "value": true,
+      "effective_date": "2026-09-15",
+      "supersedes": "28.0"
+    },
+    {
+      "patch": "30.1",
+      "legend": "Fuse",
+      "field": "passive_explosive_resistance_pct",
+      "value": 25,
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Fuse",
+      "field": "ultimate_explosive_sequence",
+      "value": "Faster projectile and secondary detonations; less initial damage falloff",
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Fuse",
+      "field": "upgrade_reignition_damage_per_second",
+      "value": 3,
+      "effective_date": "2026-09-15",
+      "supersedes": "28.0"
+    },
+    {
+      "patch": "30.1",
+      "legend": "Fuse",
+      "field": "upgrade_reignition_level",
+      "value": 2,
+      "effective_date": "2026-09-15",
+      "supersedes": "28.0"
+    },
+    {
+      "patch": "30.1",
+      "legend": "Fuse",
+      "field": "upgrades_summary",
+      "value": "Pyro Techniques or Reignition; Big Bang or Sticky Bomb",
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Catalyst",
+      "field": "tactical_cooldown_s",
+      "value": 15,
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Catalyst",
+      "field": "tactical_reinforces_doors",
+      "value": true,
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Catalyst",
+      "field": "ultimate_ally_slow_blind",
+      "value": false,
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Catalyst",
+      "field": "passive_enemy_catalyst_immunity",
+      "value": false,
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30.1",
+      "legend": "Catalyst",
+      "field": "upgrades_summary",
+      "value": "Resilient Veil or Ferro-Door at level 2; Hidden Spikes or Ferro-Frenzy at level 3",
+      "effective_date": "2026-09-15",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-1001",
+      "legend": "Axle",
+      "field": "tactical_initial_speed",
+      "value": 650,
+      "effective_date": "2026-10-01",
+      "supersedes": "30-hotfix-0825"
+    },
+    {
+      "patch": "30-hotfix-1001",
+      "legend": "Axle",
+      "field": "passive_slide_lateral_control_change_pct",
+      "value": -50,
+      "effective_date": "2026-10-01",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-1001",
+      "legend": "Axle",
+      "field": "tactical_slide_lateral_control_change_pct",
+      "value": -25,
+      "effective_date": "2026-10-01",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-1001",
+      "legend": "Axle",
+      "field": "tactical_aim_assist_bonus",
+      "value": false,
+      "effective_date": "2026-10-01",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-1001",
+      "legend": "Axle",
+      "field": "ultimate_max_knockup",
+      "value": 650,
+      "effective_date": "2026-10-01",
+      "supersedes": null
+    },
+    {
+      "patch": "30-hotfix-1001",
+      "legend": "Axle",
+      "field": "ultimate_max_chase_s",
+      "value": 8,
+      "effective_date": "2026-10-01",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "passive_team_speed_boost_base",
+      "value": true,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "tactical_battery_s",
+      "value": 25,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "tactical_battery_drain",
+      "value": "While deployed",
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "tactical_recall_s",
+      "value": 6,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "tactical_mark_cooldown_s",
+      "value": 4,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "tactical_mark_duration_s",
+      "value": 8,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "tactical_scan_angle_deg",
+      "value": 360,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "ultimate_self_deploy",
+      "value": true,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "ultimate_no_los_damage",
+      "value": 50,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "ultimate_self_damage",
+      "value": false,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Crypto",
+      "field": "upgrades_summary",
+      "value": "Got Eyes On You (+4s marks); Charged Up (+10s battery) replace prior options named in notes",
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Lifeline",
+      "field": "tactical_cooldown_s",
+      "value": 15,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Lifeline",
+      "field": "passive_glide_healing",
+      "value": true,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Lifeline",
+      "field": "upgrade_revive_shield",
+      "value": true,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Lifeline",
+      "field": "upgrade_ultimate_cooldown_reduction_s",
+      "value": 60,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Revenant",
+      "field": "tactical_cooldown_s",
+      "value": 15,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Revenant",
+      "field": "tactical_charge_speed",
+      "value": "Faster; exact time not specified",
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Revenant",
+      "field": "tactical_max_charge_s",
+      "value": null,
+      "effective_date": "2026-11-03",
+      "supersedes": "27.1"
+    },
+    {
+      "patch": "31.0",
+      "legend": "Revenant",
+      "field": "ultimate_cooldown_s",
+      "value": 150,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Revenant",
+      "field": "upgrades_summary",
+      "value": "Ever Lasting; Silence or No Escape",
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Loba",
+      "field": "tactical_cooldown_s",
+      "value": 30,
+      "effective_date": "2026-11-03",
+      "supersedes": null
+    },
+    {
+      "patch": "31.0",
+      "legend": "Loba",
+      "field": "ultimate_cooldown_s",
+      "value": 150,
+      "effective_date": "2026-11-03",
+      "supersedes": "30.0"
+    },
+    {
+      "patch": "31-hotfix-1104",
+      "legend": "Crypto",
+      "field": "tactical_recall_s",
+      "value": 0.7,
+      "effective_date": "2026-11-04",
+      "supersedes": "31.0"
+    },
+    {
+      "patch": "31-hotfix-1110",
+      "legend": "Crypto",
+      "field": "tactical_scan_through_glass",
+      "value": true,
+      "effective_date": "2026-11-10",
+      "supersedes": null
+    },
+    {
+      "patch": "31-hotfix-1110",
+      "legend": "Crypto",
+      "field": "tactical_revive_canceled_on_timer_expiry",
+      "value": false,
+      "effective_date": "2026-11-10",
+      "supersedes": null
+    },
+    {
+      "patch": "31-hotfix-1118",
+      "legend": "Alter",
+      "field": "upgrade_tree_status",
+      "value": "Placement corrected; exact corrected slots not enumerated in hotfix",
+      "effective_date": "2026-11-18",
+      "supersedes": null
+    },
+    {
+      "patch": "31-hotfix-1118",
+      "legend": "Seer",
+      "field": "upgrade_tree_status",
+      "value": "Placement corrected; exact corrected slots not enumerated in hotfix",
+      "effective_date": "2026-11-18",
+      "supersedes": null
+    },
+    {
+      "patch": "31-hotfix-1118",
+      "legend": "Wattson",
+      "field": "upgrade_tree_status",
+      "value": "Placement corrected; exact corrected slots not enumerated in hotfix",
+      "effective_date": "2026-11-18",
+      "supersedes": null
+    },
+    {
+      "patch": "31-hotfix-1125",
+      "legend": "Crypto",
+      "field": "tactical_enter_drone_s",
+      "value": 1.3,
+      "effective_date": "2026-11-25",
+      "supersedes": null
+    },
+    {
+      "patch": "31-hotfix-1125",
+      "legend": "Crypto",
+      "field": "tactical_battery_drain",
+      "value": "Only while piloting",
+      "effective_date": "2026-11-25",
+      "supersedes": "31.0"
+    }
+  ],
+  "current_fields": {
+    "Octane": {
+      "tactical_reuse_s": {
+        "value": 0.7,
+        "patch": "27.1",
+        "effective_date": "2026-01-06"
+      },
+      "tactical_sprint_healing": {
+        "value": true,
+        "patch": "27.1",
+        "effective_date": "2026-01-06"
+      },
+      "ultimate_charges": {
+        "value": 2,
+        "patch": "27.1",
+        "effective_date": "2026-01-06"
+      },
+      "ultimate_immediate_use": {
+        "value": true,
+        "patch": "27.1",
+        "effective_date": "2026-01-06"
+      },
+      "upgrades_summary": {
+        "value": "Thick Skin, Squad Rush, Daredevil, Triple Jump",
+        "patch": "27.1",
+        "effective_date": "2026-01-06"
+      }
+    },
+    "Newcastle": {
+      "tactical_shield_speed": {
+        "value": 250,
+        "patch": "27.1",
+        "effective_date": "2026-01-06"
+      },
+      "upgrades_summary": {
+        "value": "Stronghold moved; Ready To Rumble and Defensive Line added",
+        "patch": "27.1",
+        "effective_date": "2026-01-06"
+      }
+    },
+    "Revenant": {
+      "tactical_max_charge_s": {
+        "value": null,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "ultimate_deploy_s": {
+        "value": 2.2,
+        "patch": "27.1",
+        "effective_date": "2026-01-06"
+      },
+      "tactical_cooldown_s": {
+        "value": 15,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "tactical_charge_speed": {
+        "value": "Faster; exact time not specified",
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "ultimate_cooldown_s": {
+        "value": 150,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "upgrades_summary": {
+        "value": "Ever Lasting; Silence or No Escape",
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      }
+    },
+    "Fuse": {
+      "ultimate_mechanic": {
+        "value": "Mortar with secondary explosive spread; aimed mode penetrates up to 13 m of cover",
+        "patch": "28.0",
+        "effective_date": "2026-02-10"
+      },
+      "tactical_initial_damage": {
+        "value": 15,
+        "patch": "28.0",
+        "effective_date": "2026-02-10"
+      },
+      "tactical_explosion_delay_s": {
+        "value": 1,
+        "patch": "28.0",
+        "effective_date": "2026-02-10"
+      },
+      "upgrade_reignition_damage_per_second": {
+        "value": 3,
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "upgrade_reignition_level": {
+        "value": 2,
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "knuckle_jump_base": {
+        "value": true,
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "passive_explosive_resistance_pct": {
+        "value": 25,
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "ultimate_explosive_sequence": {
+        "value": "Faster projectile and secondary detonations; less initial damage falloff",
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "upgrades_summary": {
+        "value": "Pyro Techniques or Reignition; Big Bang or Sticky Bomb",
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      }
+    },
+    "Catalyst": {
+      "ultimate_length_change_m": {
+        "value": 5,
+        "patch": "28.0",
+        "effective_date": "2026-02-10"
+      },
+      "ultimate_enemy_debuff_s": {
+        "value": 5,
+        "patch": "28.0",
+        "effective_date": "2026-02-10"
+      },
+      "ultimate_horizontal_toggle": {
+        "value": true,
+        "patch": "28.0",
+        "effective_date": "2026-02-10"
+      },
+      "ultimate_crosses_doors_and_protective_domes": {
+        "value": true,
+        "patch": "28.0",
+        "effective_date": "2026-02-10"
+      },
+      "tactical_cooldown_s": {
+        "value": 15,
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "tactical_reinforces_doors": {
+        "value": true,
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "ultimate_ally_slow_blind": {
+        "value": false,
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "passive_enemy_catalyst_immunity": {
+        "value": false,
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "upgrades_summary": {
+        "value": "Resilient Veil or Ferro-Door at level 2; Hidden Spikes or Ferro-Frenzy at level 3",
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      }
+    },
+    "Bloodhound": {
+      "ultimate_mechanic": {
+        "value": "Allfather’s Cloak; area cloaks entrants, grants movement and threat vision",
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "ultimate_cooldown_s": {
+        "value": null,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "tactical_scan_summary": {
+        "value": "One second longer; snapshots more frequent and fade",
+        "patch": "30-hotfix-0825",
+        "effective_date": "2026-08-25"
+      },
+      "ultimate_cloak_area_s": {
+        "value": 8,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "ultimate_cloak_after_exit_s": {
+        "value": 12,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "ultimate_cloak_movement_bonus_pct": {
+        "value": 20,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "ultimate_ring_damage_breaks_cloak": {
+        "value": false,
+        "patch": "30-hotfix-0825",
+        "effective_date": "2026-08-25"
+      },
+      "passive_raven_range_m": {
+        "value": 400,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "upgrades_summary": {
+        "value": "Hidden Sight, Bird’s Eye, True Predator; Taste of Blood removed",
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "ultimate_cloak_visibility": {
+        "value": "Reduced inside dome",
+        "patch": "30-hotfix-0825",
+        "effective_date": "2026-08-25"
+      },
+      "tactical_snapshot_behavior": {
+        "value": "Fades faster and disappears more readily when target or snapshot head is visible",
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      }
+    },
+    "Gibraltar": {
+      "tactical_cooldown_s": {
+        "value": 13,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      },
+      "ultimate_radius_change_pct": {
+        "value": 20,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      },
+      "passive_sprint_boost": {
+        "value": true,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      },
+      "upgrades_summary": {
+        "value": "Thunder Dome, Healing Dome, Triple Bombardment options",
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      }
+    },
+    "Wraith": {
+      "ultimate_cooldown_s": {
+        "value": 90,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      },
+      "upgrade_phase_dome": {
+        "value": true,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      },
+      "upgrade_phase_jumper": {
+        "value": true,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      }
+    },
+    "Wattson": {
+      "tactical_fence_damage": {
+        "value": 35,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      },
+      "tactical_deploy_s": {
+        "value": 0.5,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      },
+      "tactical_hardlight_reinforcement": {
+        "value": true,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      },
+      "ultimate_hardlight_reinforcement": {
+        "value": true,
+        "patch": "28.1",
+        "effective_date": "2026-03-24"
+      },
+      "upgrade_tree_status": {
+        "value": "Placement corrected; exact corrected slots not enumerated in hotfix",
+        "patch": "31-hotfix-1118",
+        "effective_date": "2026-11-18"
+      }
+    },
+    "Axle": {
+      "tactical_mechanic": {
+        "value": "Nitro Gate grants team slide mobility",
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "ultimate_mechanic": {
+        "value": "Kickstart tracking drone displaces enemies",
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "upgrade_jump_gate_available": {
+        "value": false,
+        "patch": "30-hotfix-0825",
+        "effective_date": "2026-08-25"
+      },
+      "tactical_max_world_count": {
+        "value": 2,
+        "patch": "29-hotfix-0529",
+        "effective_date": "2026-05-29"
+      },
+      "tactical_hp": {
+        "value": 100,
+        "patch": "29-hotfix-0529",
+        "effective_date": "2026-05-29"
+      },
+      "upgrade_super_slider": {
+        "value": "5 second cooldown reduction and one additional in-world gate; no additional charge",
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "ultimate_displacement": {
+        "value": "Velocity-dependent arc",
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "tactical_downed_slide": {
+        "value": "Limited to gate boost duration",
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "tactical_slide_boost_s": {
+        "value": 3,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "ultimate_affects_allies": {
+        "value": true,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "upgrade_long_haul": {
+        "value": true,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "tactical_initial_speed": {
+        "value": 650,
+        "patch": "30-hotfix-1001",
+        "effective_date": "2026-10-01"
+      },
+      "ultimate_hp": {
+        "value": 150,
+        "patch": "30-hotfix-0825",
+        "effective_date": "2026-08-25"
+      },
+      "ultimate_cooldown_s": {
+        "value": 120,
+        "patch": "30-hotfix-0825",
+        "effective_date": "2026-08-25"
+      },
+      "ultimate_stun_s": {
+        "value": 0.25,
+        "patch": "30-hotfix-0825",
+        "effective_date": "2026-08-25"
+      },
+      "upgrade_drone_deployer_cooldown_s": {
+        "value": 90,
+        "patch": "30-hotfix-0825",
+        "effective_date": "2026-08-25"
+      },
+      "passive_slide_lateral_control_change_pct": {
+        "value": -50,
+        "patch": "30-hotfix-1001",
+        "effective_date": "2026-10-01"
+      },
+      "tactical_slide_lateral_control_change_pct": {
+        "value": -25,
+        "patch": "30-hotfix-1001",
+        "effective_date": "2026-10-01"
+      },
+      "tactical_aim_assist_bonus": {
+        "value": false,
+        "patch": "30-hotfix-1001",
+        "effective_date": "2026-10-01"
+      },
+      "ultimate_max_knockup": {
+        "value": 650,
+        "patch": "30-hotfix-1001",
+        "effective_date": "2026-10-01"
+      },
+      "ultimate_max_chase_s": {
+        "value": 8,
+        "patch": "30-hotfix-1001",
+        "effective_date": "2026-10-01"
+      }
+    },
+    "Vantage": {
+      "tactical_cooldown_s": {
+        "value": 17,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "passive_tracking_ultimate_bullet_fraction": {
+        "value": 0.7,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "ultimate_canted_optic": {
+        "value": true,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "upgrade_herd_tracker": {
+        "value": true,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      }
+    },
+    "Conduit": {
+      "tactical_charges": {
+        "value": 2,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "tactical_regen_duration_s": {
+        "value": 8,
+        "patch": "29-hotfix-0529",
+        "effective_date": "2026-05-29"
+      },
+      "tactical_regen_per_s": {
+        "value": 10,
+        "patch": "29-hotfix-0529",
+        "effective_date": "2026-05-29"
+      },
+      "tactical_cooldown_s": {
+        "value": 30,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "passive_skirmisher_bonus_pct": {
+        "value": 5,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "upgrade_instant_barrier": {
+        "value": true,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "upgrade_enduring_barrier": {
+        "value": true,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "tactical_ally_total_regen": {
+        "value": 80,
+        "patch": "29-hotfix-0529",
+        "effective_date": "2026-05-29"
+      },
+      "tactical_self_total_regen": {
+        "value": 56,
+        "patch": "29-hotfix-0529",
+        "effective_date": "2026-05-29"
+      },
+      "upgrade_instant_barrier_regen_s": {
+        "value": 6,
+        "patch": "29-hotfix-0529",
+        "effective_date": "2026-05-29"
+      },
+      "upgrade_enduring_barrier_works_through_ring_damage": {
+        "value": false,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "ultimate_orientation_toggle": {
+        "value": true,
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "ultimate_activation": {
+        "value": "Faster; tighter jammer spacing",
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "upgrade_concurrency": {
+        "value": "Second barricade within 10 seconds with two fewer jammers",
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      },
+      "upgrade_jammed_up": {
+        "value": "25% larger jammer radius and 10-second HUD disruption",
+        "patch": "30.1",
+        "effective_date": "2026-09-15"
+      }
+    },
+    "Alter": {
+      "tactical_cooldown_s": {
+        "value": 25,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "ultimate_range_m": {
+        "value": 250,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "ultimate_self_recall_s": {
+        "value": 3,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "ultimate_ally_recall_s": {
+        "value": 4,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "ultimate_chase_portal_s": {
+        "value": 4,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "upgrade_void_breacher_speed_pct": {
+        "value": 15,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "upgrade_tree_status": {
+        "value": "Placement corrected; exact corrected slots not enumerated in hotfix",
+        "patch": "31-hotfix-1118",
+        "effective_date": "2026-11-18"
+      }
+    },
+    "Ash": {
+      "passive_cooldown_s": {
+        "value": 10,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      },
+      "passive_velocity": {
+        "value": 450,
+        "patch": "29.0",
+        "effective_date": "2026-05-05"
+      }
+    },
+    "Ballistic": {
+      "tactical_charges": {
+        "value": 2,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "tactical_overheat_damage": {
+        "value": 50,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "tactical_debuff_s": {
+        "value": 15,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "tactical_overheat_scope": {
+        "value": "One weapon; can switch weapons to avoid triggering overheat",
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "ultimate_team_sprint_boost": {
+        "value": true,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "upgrades_summary": {
+        "value": "Extra Bullet or Trap Mode; Quiet Time or Killing Time",
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      }
+    },
+    "Pathfinder": {
+      "tactical_charges": {
+        "value": 2,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "tactical_cooldown_s": {
+        "value": 20,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "ultimate_cooldown_s": {
+        "value": 120,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "upgrade_field_research": {
+        "value": "All Recon perks",
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "upgrade_ringmaster": {
+        "value": "All Controller perks",
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      }
+    },
+    "Seer": {
+      "tactical_hit_delay": {
+        "value": "Reduced",
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "tactical_turn_slow": {
+        "value": false,
+        "patch": "30-hotfix-0825",
+        "effective_date": "2026-08-25"
+      },
+      "ultimate_entry_scan_s": {
+        "value": 2,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "ultimate_cloaked_footsteps": {
+        "value": true,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "upgrade_home_base_level": {
+        "value": 3,
+        "patch": "29.1-hotfix",
+        "effective_date": "2026-07-02"
+      },
+      "upgrade_home_base_tactical_cooldown_s": {
+        "value": 8,
+        "patch": "29.1-hotfix",
+        "effective_date": "2026-07-02"
+      },
+      "upgrade_energizing_focus_level": {
+        "value": 2,
+        "patch": "29.1-hotfix",
+        "effective_date": "2026-07-02"
+      },
+      "upgrade_tree_status": {
+        "value": "Placement corrected; exact corrected slots not enumerated in hotfix",
+        "patch": "31-hotfix-1118",
+        "effective_date": "2026-11-18"
+      }
+    },
+    "Mad Maggie": {
+      "tactical_cooldown_s": {
+        "value": 28,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "ultimate_puck_speed_boost": {
+        "value": "Sprint only",
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      }
+    },
+    "Valkyrie": {
+      "passive_faster_skydive_landing": {
+        "value": false,
+        "patch": "29.1",
+        "effective_date": "2026-06-23"
+      },
+      "tactical_base_damage": {
+        "value": 15,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "ultimate_height_change_pct": {
+        "value": -15,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "upgrade_eye_in_sky_through_wall_range_m": {
+        "value": 100,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "upgrade_supersonic_launch_reduction_pct": {
+        "value": 40,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      }
+    },
+    "Loba": {
+      "tactical_equip_s": {
+        "value": 0.4,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "tactical_range_change_pct": {
+        "value": 15,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "ultimate_cooldown_s": {
+        "value": 150,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "upgrade_brand_new_bag": {
+        "value": "Purple bags",
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "tactical_cooldown_s": {
+        "value": 30,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      }
+    },
+    "Rampart": {
+      "passive_hopup_progress_bonus_pct": {
+        "value": 50,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "tactical_wall_hp_by_evo": {
+        "value": [
+          600,
+          700,
+          800
+        ],
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "ultimate_sheila_move_speed": {
+        "value": 104,
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      },
+      "upgrade_combat_reserve": {
+        "value": "Stowed reloads; no red weapon access",
+        "patch": "30.0",
+        "effective_date": "2026-08-04"
+      }
+    },
+    "Crypto": {
+      "passive_team_speed_boost_base": {
+        "value": true,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "tactical_battery_s": {
+        "value": 25,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "tactical_battery_drain": {
+        "value": "Only while piloting",
+        "patch": "31-hotfix-1125",
+        "effective_date": "2026-11-25"
+      },
+      "tactical_recall_s": {
+        "value": 0.7,
+        "patch": "31-hotfix-1104",
+        "effective_date": "2026-11-04"
+      },
+      "tactical_mark_cooldown_s": {
+        "value": 4,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "tactical_mark_duration_s": {
+        "value": 8,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "tactical_scan_angle_deg": {
+        "value": 360,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "ultimate_self_deploy": {
+        "value": true,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "ultimate_no_los_damage": {
+        "value": 50,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "ultimate_self_damage": {
+        "value": false,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "upgrades_summary": {
+        "value": "Got Eyes On You (+4s marks); Charged Up (+10s battery) replace prior options named in notes",
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "tactical_scan_through_glass": {
+        "value": true,
+        "patch": "31-hotfix-1110",
+        "effective_date": "2026-11-10"
+      },
+      "tactical_revive_canceled_on_timer_expiry": {
+        "value": false,
+        "patch": "31-hotfix-1110",
+        "effective_date": "2026-11-10"
+      },
+      "tactical_enter_drone_s": {
+        "value": 1.3,
+        "patch": "31-hotfix-1125",
+        "effective_date": "2026-11-25"
+      }
+    },
+    "Lifeline": {
+      "tactical_cooldown_s": {
+        "value": 15,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "passive_glide_healing": {
+        "value": true,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "upgrade_revive_shield": {
+        "value": true,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      },
+      "upgrade_ultimate_cooldown_reduction_s": {
+        "value": 60,
+        "patch": "31.0",
+        "effective_date": "2026-11-03"
+      }
+    }
+  },
+  "game_context": [
+    {
+      "patch": "28.0",
+      "summary": "Hardlight structures introduced; breach/defense utility matters."
+    },
+    {
+      "patch": "29.0",
+      "summary": "Tridents removed from Storm Point and Olympus; most inter-POI Broken Moon ziprails removed; team mobility becomes more valuable."
+    },
+    {
+      "patch": "31.0",
+      "summary": "Diamond+ ranked legend bans; Strongholds introduced; validate available legends before recommendations."
+    },
+    {
+      "patch": "31-hotfix-1125",
+      "summary": "E-District Night returned with improved visibility."
+    }
+  ],
+  "pair_review_queue": [
+    {
+      "pair": [
+        "Crypto",
+        "Revenant"
+      ],
+      "reason": "Both updated in S31; drone uptime improved after launch."
+    },
+    {
+      "pair": [
+        "Bloodhound",
+        "Bangalore"
+      ],
+      "reason": "Bloodhound ultimate reworked; do not assume historical smoke/scan interaction; test current visibility and friendly interactions."
+    },
+    {
+      "pair": [
+        "Catalyst",
+        "Wattson"
+      ],
+      "reason": "Hardlight interactions, faster deployment and Catalyst ally wall immunity; verify upgrade placement."
+    },
+    {
+      "pair": [
+        "Axle",
+        "Conduit"
+      ],
+      "reason": "Axle mobility and displacement nerfs; allied displacement risk; Conduit barricade improvements."
+    },
+    {
+      "pair": [
+        "Horizon",
+        "Fuse"
+      ],
+      "reason": "Fuse ultimate now mortar, not original ring of fire; reassess timing."
+    },
+    {
+      "pair": [
+        "Pathfinder",
+        "Rampart"
+      ],
+      "reason": "Better zipline uptime and stronger lower-EVO walls."
+    },
+    {
+      "pair": [
+        "Newcastle",
+        "Lifeline"
+      ],
+      "reason": "Revive upgrades and stronger healing availability; assess duplicate recovery roles."
+    }
+  ],
+  "qualitative_baseline": {
+    "Alter": {
+      "class": "Skirmisher",
+      "capabilities": [
+        "terrain crossing",
+        "squad retreat",
+        "remote loot"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Ash": {
+      "class": "Assault",
+      "capabilities": [
+        "enemy tether",
+        "personal dash",
+        "one-way squad portal"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Axle": {
+      "class": "Skirmisher",
+      "capabilities": [
+        "shared slide launch",
+        "personal slide control",
+        "drone disruption"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Ballistic": {
+      "class": "Assault",
+      "capabilities": [
+        "weapon disruption",
+        "extra weapon",
+        "squad combat buffs"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Bangalore": {
+      "class": "Assault",
+      "capabilities": [
+        "vision denial",
+        "personal escape speed",
+        "area bombardment"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Bloodhound": {
+      "class": "Recon",
+      "capabilities": [
+        "active scan",
+        "tracking",
+        "conditional squad concealment"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Catalyst": {
+      "class": "Controller",
+      "capabilities": [
+        "area denial",
+        "door reinforcement",
+        "vision and damage mitigation wall"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Caustic": {
+      "class": "Controller",
+      "capabilities": [
+        "gas denial",
+        "gas vision",
+        "research upgrades",
+        "gas area pressure"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Conduit": {
+      "class": "Support",
+      "capabilities": [
+        "temporary allied shields",
+        "catch-up mobility",
+        "area denial"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Crypto": {
+      "class": "Recon",
+      "capabilities": [
+        "drone tagging",
+        "remote scouting",
+        "shield and trap disruption"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Fuse": {
+      "class": "Assault",
+      "capabilities": [
+        "explosive pressure",
+        "grenade capacity",
+        "mortar area damage"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Gibraltar": {
+      "class": "Support",
+      "capabilities": [
+        "protective dome",
+        "personal gun shield",
+        "bombardment"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Horizon": {
+      "class": "Skirmisher",
+      "capabilities": [
+        "shared vertical mobility",
+        "personal air control",
+        "enemy grouping"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Lifeline": {
+      "class": "Support",
+      "capabilities": [
+        "mobile healing",
+        "hands-free revive",
+        "protective healing zone"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Loba": {
+      "class": "Support",
+      "capabilities": [
+        "personal teleport",
+        "loot information",
+        "shared loot access"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Mad Maggie": {
+      "class": "Assault",
+      "capabilities": [
+        "cover penetration",
+        "enemy highlighting",
+        "movement pads"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Mirage": {
+      "class": "Support",
+      "capabilities": [
+        "decoys",
+        "concealed revive",
+        "enemy misdirection"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Newcastle": {
+      "class": "Support",
+      "capabilities": [
+        "movable cover",
+        "protected revive",
+        "fortified landing position"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Octane": {
+      "class": "Skirmisher",
+      "capabilities": [
+        "personal speed",
+        "personal healing",
+        "shared jump pads"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Pathfinder": {
+      "class": "Skirmisher",
+      "capabilities": [
+        "personal grapple",
+        "shared zipline"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Rampart": {
+      "class": "Controller",
+      "capabilities": [
+        "deployable cover",
+        "amplified gunfire",
+        "minigun pressure"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Revenant": {
+      "class": "Skirmisher",
+      "capabilities": [
+        "personal entry mobility",
+        "low-health target awareness",
+        "personal damage buffer"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Seer": {
+      "class": "Recon",
+      "capabilities": [
+        "enemy scan",
+        "heartbeat detection",
+        "movement tracking"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Sparrow": {
+      "class": "Recon",
+      "capabilities": [
+        "personal vertical mobility",
+        "remote tracking",
+        "area pulse damage and slowing"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Valkyrie": {
+      "class": "Recon",
+      "capabilities": [
+        "personal flight",
+        "missile pressure",
+        "team redeployment"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Vantage": {
+      "class": "Recon",
+      "capabilities": [
+        "personal repositioning",
+        "scouting",
+        "target damage amplification"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Wattson": {
+      "class": "Controller",
+      "capabilities": [
+        "fences",
+        "grenade interception",
+        "shield recovery",
+        "Hardlight repair"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    },
+    "Wraith": {
+      "class": "Skirmisher",
+      "capabilities": [
+        "personal invulnerability",
+        "danger warning",
+        "shared two-way portal"
+      ],
+      "source": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "review_scope": "qualitative kit baseline only",
+      "numeric_and_upgrade_status": "not fully verified"
+    }
+  },
+  "baseline_references": [
+    {
+      "url": "https://help.ea.com/en/articles/apex-legends/abilities/",
+      "type": "official_kit_guide",
+      "used_for": "qualitative capability baseline"
+    },
+    {
+      "url": "https://apex.source.gs/legends/",
+      "type": "unofficial_game_file_snapshot",
+      "snapshot_date": "2026-11-25",
+      "used_for": "roster and future numeric cross-check; individual records not yet imported"
+    }
+  ],
+  "recommendation_policy": {
+    "patch_awareness": "mandatory",
+    "latest_explicit_effective_change_wins": true,
+    "unknown_numeric_values": "do not infer or treat as zero",
+    "pair_review": "invalidate dependent claims after reworks; verify specific interactions before asserting them",
+    "meta_popularity": "optional separate signal"
+  }
+}
+</script><script>
+'use strict';
+const ledger=JSON.parse(document.getElementById('ledger').textContent), roster=Object.keys(ledger.qualitative_baseline).sort();
+const maps={'Storm Point':['The Mill','Downed Beast','North Pad','The Wall','Zeus Station','Lightning Rod','Command Center','Ceto Station','Cascade Falls','Cenote Cave','Jurassic','The Pylon','Coastal Camp','Echo HQ','Devastated Coast','Launch Pad','Storm Catcher','Checkpoint','Barometer'],'E-District':['Resort','Electro Dam','Boardwalk','Canal Plaza','Galleria','Blossom Drive','Stadium','Street Market','Viaduct','Shipyard Arcade','Old Town','Humbert Labs','The Lotus','City Hall','Neon Square','Energy Bank'],'Broken Moon':['Space Port','Dry Gulch','The Core','Alpha Base','Breaker Wharf','Stasis Array','Cliff Side','Eternal Gardens','The Divide','Terraformer','Hazmat Tunnel','Quarantine Zone','Production Yard','Experimental Labs','The Foundry','Solar Pods','Cultivation','Atmostation','Bionomics']};
+const roles=['Mobility','Pressure','Intel','Cover','Recovery','Control','Resources'];
+const prof={Alter:[3,0,0,0,3,0,1],Ash:[3,3,0,0,0,2,0],Axle:[2,2,0,0,0,1,0],Ballistic:[0,3,0,0,0,1,0],Bangalore:[0,2,0,3,1,2,0],Bloodhound:[0,1,3,1,1,0,0],Catalyst:[0,1,0,3,0,3,0],Caustic:[0,2,0,1,0,3,0],Conduit:[0,0,0,0,3,2,0],Crypto:[1,3,3,0,0,2,0],Fuse:[0,3,0,0,0,3,0],Gibraltar:[0,2,0,3,2,2,0],Horizon:[3,2,0,0,0,2,0],Lifeline:[0,0,0,2,3,0,0],Loba:[0,0,1,0,0,0,3],'Mad Maggie':[2,3,1,0,0,2,0],Mirage:[0,1,0,0,2,1,0],Newcastle:[0,0,0,3,3,2,0],Octane:[3,1,0,0,0,0,0],Pathfinder:[3,0,0,0,0,0,0],Rampart:[0,3,0,3,0,2,0],Revenant:[0,3,1,0,0,0,0],Seer:[0,1,3,0,0,2,0],Sparrow:[0,2,3,0,0,2,0],Valkyrie:[3,1,1,0,0,1,0],Vantage:[0,2,3,0,0,0,0],Wattson:[0,0,0,1,2,3,0],Wraith:[3,0,0,1,1,0,0]};
+// Current-state qualitative links. Avoid historical interactions that are not confirmed.
+const links=[['Crypto','Revenant','Drone tags and EMP create openings for Revenant’s entry. Crypto can leave the drone deployed without draining its battery; Revenant has a 15s tactical cooldown in Cipher.'],['Crypto','Ash','Scout and disrupt first; use Ash’s portal to commit the team only when a safe route is clear.'],['Crypto','Mad Maggie','Disrupt enemy defenses and pressure cover with Riot Drill. Coordinate timing rather than assuming the EMP guarantees a knock.'],['Horizon','Fuse','Use enemy grouping and vertical angles to concentrate explosive pressure. Fuse’s faster ultimate sequence changes timing; coordinate the follow-up.'],['Horizon','Caustic','Group enemies near gas-controlled space; avoid relying on a guaranteed pull.'],['Revenant','Conduit','Temporary allied shields support an aggressive entry; Conduit’s recovery is not permanent healing, so plan the reset.'],['Ash','Conduit','A portal-led team entry can benefit from temporary shield support.'],['Catalyst','Wattson','Reinforce entrances, deny routes and intercept incoming grenades. Catalyst’s wall no longer slows or blinds allies per the ledger.'],['Caustic','Wattson','Layer gas denial and grenade interception to hold a position; plan rotations before getting trapped.'],['Newcastle','Lifeline','Mobile cover and healing support safe recovery. Cipher improved Lifeline’s tactical uptime; the duo can lack fast team rotation.'],['Gibraltar','Lifeline','Dome cover helps protect heals and revives; avoid spending both defensive tools on the same threat.'],['Wraith','Newcastle','A shared portal and protected revive provide different ways to reset a bad engagement.'],['Pathfinder','Wattson','Use team ziplines to reach defensible positions, then fortify them.'],['Pathfinder','Rampart','Reach useful sightlines and establish amped firing positions.'],['Ash','Ballistic','Coordinate portal entry with team combat buffs.'],['Octane','Ballistic','Use shared jump pads to close distance while coordinating Ballistic’s combat buffs.'],['Valkyrie','Catalyst','Use team redeployment to find a position, then deny routes and screen sightlines.'],['Sparrow','Fuse','Tracking and area pressure help concentrate explosives without needing a guaranteed ability combo.'],['Alter','Newcastle','Terrain crossing and squad retreat options complement protective recovery.'],['Axle','Conduit','Shared movement and temporary shield recovery support entry and retreat; recent Axle mobility reductions limit the margin for error.'],['Loba','Rampart','Supply a position-holding team while Rampart establishes firing cover; Loba’s ultimate is back to 150s.'],['Vantage','Rampart','Target information and amped cover help coordinate ranged pressure.'],['Seer','Fuse','Enemy information supports concentrated explosive pressure.'],['Mad Maggie','Fuse','Layer pressure on enemies hiding behind cover.'],['Mirage','Bangalore','Use misdirection and smoke to create reset opportunities without assuming reliable visibility through smoke.'],['Wraith','Bloodhound','Scout possible threats before selecting a shared portal route; do not assume legacy ultimate behavior.'],['Horizon','Newcastle','Reach higher positions and establish protection after repositioning.']];
+const modes=['Casual Duos','Solo Ranked','Ranked Duos'], tabs=['Deploy','Legends','Playbook','Settings'];
+const defaults=()=>({mode:modes[0],tab:'Deploy',maps:{},prefs:{},visited:{},pools:{you:{},cousin:{}},configs:{},bans:[],rank:'Unspecified'});let saved=true;let state;try{state={...defaults(),...JSON.parse(localStorage.getItem('droppoint-v03')||'{}')}}catch{state=defaults();saved=false}let drop='',result=null,search='',editing='you',focus='';
+const persist=()=>{try{localStorage.setItem('droppoint-v03',JSON.stringify(state));saved=true}catch{saved=false}};
+const cfg=()=>state.configs[state.mode]??=( {method:state.mode===modes[0]?'Random':'Balanced',style:'Flexible',you:'Auto',cousin:'Auto',t1:'Unknown',t2:'Unknown',pool:state.mode===modes[0]?'All eligible':'Preferred first'} );
+const solo=()=>state.mode===modes[1], ranked=()=>state.mode!==modes[0], map=()=>state.maps[state.mode]||'Storm Point', pk=p=>state.mode+'|'+map()+'|'+p, vk=p=>map()+'|'+p;
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); const E=escapeHTML;
+const opt=(values,current)=>values.map(v=>`<option ${v===current?'selected':''}>${E(v)}</option>`).join('');
+const select=(label,key,values,value)=>`<label class="field"><span class="eyebrow">${E(label)}</span><select data-change="${key}">${opt(values,value)}</select></label>`;
+const button=(label,action,cls='',value='')=>`<button type="button" class="${cls}" data-action="${action}" data-value="${E(value)}">${label}</button>`;
+const segments=(values,current,key)=>`<div class="segments">${values.map(v=>button(E(v),key,v===current?'active':'',v)).join('')}</div>`;
+function patchNotes(n){const f=ledger.current_fields[n]||{};return Object.entries(f).filter(([k,v])=>v.effective_date>='2026-09-01'&&v.value!==null).sort((a,b)=>b[1].effective_date.localeCompare(a[1].effective_date)).map(([k,v])=>({text:k.replaceAll('_',' ')+': '+String(v.value),date:v.effective_date,patch:v.patch}));}
+function preferred(who){return roster.filter(n=>state.pools[who]?.[n]==='preferred')}
+function candidates(who,choice){if(choice!=='Auto'&&choice!=='Preferred only'&&choice!=='Explore')return state.bans.includes(choice)?[]:[choice];const p=state.pools[who]||{};return roster.filter(n=>!state.bans.includes(n)&&p[n]!=='avoid'&&(choice!=='Preferred only'||p[n]==='preferred')&&(choice!=='Explore'||p[n]!=='preferred'));}
+function evaluate(picks,known){const c=cfg(), team=[...picks,...known], w=c.style==='Aggressive'?[3,5,3,2,3,2,1]:c.style==='Positioning'?[5,2,4,4,3,5,1]:[5,4,4,3,5,3,1], coverage=roles.map((_,i)=>Math.max(...team.map(n=>prof[n][i]))), matched=links.filter(l=>team.includes(l[0])&&team.includes(l[1])&&picks.some(n=>l.slice(0,2).includes(n)));let score=coverage.reduce((s,v,i)=>s+v*w[i],0);score+=matched.length*(c.method==='Synergy'?16:5);picks.forEach((n,i)=>{if(state.pools[i?'cousin':'you']?.[n]==='preferred')score+=ranked()?13:7});return {picks,known,coverage,matched,score};}
+function options(){const c=cfg(), known=ranked()?[c.t1,...(solo()?[c.t2]:[])].filter(n=>n!=='Unknown'):[];if(new Set(known).size!==known.length||known.some(n=>state.bans.includes(n)))return [];let arr=candidates('you',c.you).flatMap(a=>solo()?[[a]]:candidates('cousin',c.cousin).map(b=>[a,b])).filter(p=>new Set([...p,...known]).size===p.length+known.length).map(p=>evaluate(p,known)).sort((a,b)=>b.score-a.score);if(c.method==='Random')return arr;if(c.method==='Synergy'&&arr.some(a=>a.matched.length))arr=arr.filter(a=>a.matched.length);return arr.filter(a=>a.score>=(arr[0]?.score??0)-8);}
+function rollPair(){let arr=options(), other=arr.filter(a=>a.picks.join('|')!==result?.picks.join('|'));if(other.length)arr=other;if(!arr.length){result=null;return}if(cfg().method==='Random'){let weighted=arr.flatMap(a=>Array(1+a.picks.reduce((s,n,i)=>s+(cfg()[i?'cousin':'you']==='Auto'&&state.pools[i?'cousin':'you']?.[n]==='preferred'?2:0),0)).fill(a));result=weighted[Math.floor(Math.random()*weighted.length)]}else result=arr[Math.floor(Math.random()*arr.length)];}
+function dropOptions(){let a=maps[map()].filter(p=>state.prefs[pk(p)]!=='avoid');let f=a.filter(p=>state.prefs[pk(p)]==='favorite');switch(cfg().pool){case 'Preferred first':return f.length?f:a;case 'Favorites only':return f;case 'Unvisited':return a.filter(p=>!state.visited[vk(p)]);default:return a}}
+function rollDrop(){const a=dropOptions(), b=a.filter(p=>p!==drop);drop=(b.length?b:a)[Math.floor(Math.random()*(b.length||a.length))]||''}
+function render(){document.getElementById('modes').innerHTML=modes.map(m=>button(E(m),'mode',m===state.mode?'active':'',m)).join('');document.getElementById('nav').innerHTML=tabs.map((t,i)=>button(`<span aria-hidden="true">${['⌖','♟','▤','⚙'][i]}</span>${t}`,'tab',t===state.tab?'active':'',t)).join('');document.getElementById('app').innerHTML=({Deploy:deploy,Legends:legends,Playbook:playbook,Settings:settings}[state.tab]||deploy)();persist();}
+function deploy(){return `<div class="row spread"><div><div class="eyebrow">01 / Deployment</div><h2>Choose your drop.</h2></div><small>Manual map</small></div><div class="panel stack">${select('Battlefield','map',Object.keys(maps),map())}<div class="target"><svg class="radar" viewBox="0 0 300 106" aria-hidden="true"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#37484b" stroke-width=".6"/></pattern></defs><rect width="300" height="106" fill="url(#g)"/><g fill="none" stroke="#849e60"><circle cx="150" cy="53" r="42" stroke-dasharray="3 4"/><circle cx="150" cy="53" r="28"/><circle cx="150" cy="53" r="13" stroke="#d7ff58"/><path d="M150 0V38M150 68V106M0 53H135M165 53H300" stroke="#d7ff58" opacity=".6"/></g><path d="M150 46 157 53 150 60 143 53Z" fill="#d7ff58"/></svg><div class="eyebrow">${drop?'Target acquired':'Awaiting deployment'}</div><h2 id="drop-result">${E(drop||'Ready to drop')}</h2><small>${E(map())} · ${drop?state.visited[vk(drop)]?'Previously visited':'Not yet logged':'Choose a location in one tap'}</small></div><button class="primary" data-action="roll-drop" ${dropOptions().length?'':'disabled'}>${drop?'↻ Reroll drop':'⌖ Generate drop'}</button>${drop?button(state.visited[vk(drop)]?'✓ Visited':'Mark as visited','visit-drop','secondary'):''}${select('Drop pool','drop-pool',['All eligible','Preferred first','Favorites only','Unvisited'],cfg().pool)}<small>${dropOptions().length} eligible locations · Exclusions always respected</small></div>${ranked()?`<div class="panel stack"><div class="eyebrow">Session focus</div><h3>${E(focus||'One thing to improve')}</h3>${button('Generate focus','focus','secondary')}</div>`:''}<p class="hint">Follow the squad’s agreed landing plan. In ranked, availability and drop assignment rules in the game take precedence.</p>`;}
+function legends(){const c=cfg();let choices=['Auto','Preferred only','Explore',...roster.filter(n=>!state.bans.includes(n))];return `<div class="row spread"><div><div class="eyebrow">02 / Composition engine</div><h2>${solo()?'Find your legend.':'Build your duo.'}</h2></div><small>Patch-informed</small></div><div class="panel stack"><div class="eyebrow">Generation method</div>${segments(['Random','Balanced','Synergy'],c.method,'method')}${c.method!=='Random'?select('Playstyle','style',['Flexible','Aggressive','Positioning'],c.style):''}<div class="grid" style="grid-template-columns:${solo()?'1fr':'repeat(2,minmax(0,1fr))'}">${select('You · '+preferred('you').length+' preferred','you',choices,c.you)}${solo()?'':select('Cousin · '+preferred('cousin').length+' preferred','cousin',choices,c.cousin)}</div><small>Auto favors preferred legends. Preferred only restricts the pool. Explore skips preferred legends. Selecting a name locks it.</small>${button('Edit preferred legends','edit-pools','secondary')}${ranked()?`<div class="line stack"><div class="eyebrow">Matchmaking teammate${solo()?'s':''}</div><div class="grid" style="grid-template-columns:${solo()?'repeat(2,minmax(0,1fr))':'1fr'}">${select(solo()?'Teammate 1':'Third teammate','t1',['Unknown',...roster],c.t1)}${solo()?select('Teammate 2','t2',['Unknown',...roster],c.t2):''}</div><small>Leave unknown until a pick is available.</small></div>`:''}<details ${state.bans.length?'open':''}><summary>Unavailable / banned legends (${state.bans.length})</summary><div class="chips">${roster.map(n=>button(E(n),'ban',`chip ${state.bans.includes(n)?'ban':''}`,n)).join('')}</div>${state.bans.length?button('Clear bans','clear-bans','secondary'):''}</details><button class="primary" data-action="roll-pair" ${options().length?'':'disabled'}>${result?'↻ Generate another':solo()?'Recommend legend':'Generate pairing'}</button>${options().length?'':`<p class="empty">No valid combinations. Check preferences, locked picks, teammate selections and bans.</p>`}</div>${result?resultHTML():`<p class="hint">Balanced prioritizes complementary roles; Synergy prioritizes curated interactions. Current patch notes inform the qualitative model, not live win rates.</p>`}`;}
+function resultHTML(){let r=result, missing=roles.slice(0,6).filter((_,i)=>r.coverage[i]<2), best=roster.filter(n=>![...r.picks,...r.known,...state.bans].includes(n)).map(n=>({n,s:missing.reduce((s,k)=>s+prof[n][roles.indexOf(k)],0)})).sort((a,b)=>b.s-a.s).slice(0,3).map(a=>a.n);return `<section id="composition-result" class="panel stack" aria-live="polite"><div class="eyebrow accent">Composition acquired</div><div class="grid" style="grid-template-columns:${solo()?'1fr':'repeat(2,minmax(0,1fr))'}">${r.picks.map((n,i)=>`<div class="legendcard"><small>${i?'COUSIN':'YOU'} ${state.pools[i?'cousin':'you']?.[n]==='preferred'?'· ★':''}</small><strong>${E(n)}</strong><small>${E(ledger.qualitative_baseline[n].class)}</small><div>${roles.filter((_,j)=>prof[n][j]>=2).map(k=>`<span class="tag good">${E(k)}</span>`).join('')}</div></div>`).join('')}</div>${r.known.length?`<small>Known teammates: ${E(r.known.join(', '))}</small>`:''}<div class="line"><h3>Why it works</h3>${r.matched.length?r.matched.map(l=>`<p class="hint" style="margin-top:7px"><b class="accent">${E(l[0])} + ${E(l[1])}</b><br>${E(l[2])}</p>`).join(''):`<p class="hint">${cfg().method==='Random'?'Random selection. ':''}Combined strengths: ${E(roles.filter((_,i)=>r.coverage[i]>=2).join(', ')||'limited coverage')}. No curated ability link for this combination.</p>`}</div><div class="line"><h3>Coverage</h3><div>${roles.map((k,i)=>`<span class="tag ${r.coverage[i]>=2?'good':''}">${r.coverage[i]>=2?'✓':'○'} ${E(k)}</span>`).join('')}</div><p class="hint" style="margin-top:8px">${missing.length?'Watch for limited '+E(missing.join(', ').toLowerCase())+'.':'Broad coverage across core roles.'}</p>${ranked()&&r.picks.length+r.known.length<3&&missing.length?`<p class="hint">Potential remaining teammate: ${E(best.join(', '))}.</p>`:''}</div><details class="line"><summary>Recent balance context</summary>${[...r.picks,...r.known].map(n=>`<h3>${E(n)}</h3>${patchNotes(n).length?`<ul>${patchNotes(n).slice(0,5).map(p=>`<li class="hint">${E(p.text)} <small>(${E(p.date)})</small></li>`).join('')}</ul>`:'<p class="hint">No recent entry in the partial ledger; baseline capabilities used.</p>'}`).join('')}<p class="notice">Qualitative baseline and selected balance changes, reviewed Dec 4. Full numeric/upgrade validation remains incomplete.</p></details>${button('↻ Generate another','roll-pair','secondary')}</section>`;}
+function playbook(){const p=maps[map()], fav=p.filter(n=>state.prefs[pk(n)]==='favorite').length, vis=p.filter(n=>state.visited[vk(n)]).length;return `<div class="eyebrow">03 / Map intelligence</div><h2>Your drop playbook.</h2><div class="panel stack">${select('Battlefield','map',Object.keys(maps),map())}<div class="row spread"><span><b class="accent">${vis}/${p.length}</b> visited</span><span><b class="accent">${fav}</b> favorites</span></div><div style="height:6px;background:#344148;border-radius:8px;overflow:hidden"><div style="height:100%;width:${100*vis/p.length}%;background:var(--accent)"></div></div><p class="hint">Preferences are separate for each session mode. Visits are shared across modes. ★ favorite · ⊘ avoid · ✓ visited.</p><input id="poi-search" placeholder="Filter landing zones" aria-label="Filter landing zones" value="${E(search)}"><div id="poi-list">${poiRows()}</div></div><p class="hint">Curated starter POI lists, not exhaustive. Confirm map labels in game.</p>`;}
+function poiRows(){return maps[map()].filter(p=>p.toLowerCase().includes(search.toLowerCase())).map(p=>`<div class="poi"><span>${E(p)}</span><button aria-label="Favorite ${E(p)}" class="${state.prefs[pk(p)]==='favorite'?'on':''}" data-action="poi-fav" data-value="${E(p)}">★</button><button aria-label="Avoid ${E(p)}" class="${state.prefs[pk(p)]==='avoid'?'ban':''}" data-action="poi-avoid" data-value="${E(p)}">⊘</button><button aria-label="Mark ${E(p)} visited" class="${state.visited[vk(p)]?'on':''}" data-action="poi-visit" data-value="${E(p)}">✓</button></div>`).join('');}
+function settings(){return `<div class="eyebrow">04 / Personalization</div><h2>Make it yours.</h2><section class="panel stack"><h3>Preferred legends</h3><p class="hint">Tap a legend to cycle through Neutral → Preferred ★ → Avoid ⊘ → Neutral. Preferences persist on this browser and are shared across your modes.</p>${segments(['You','Cousin'],editing==='you'?'You':'Cousin','edit-person')}<div class="row spread"><small>${preferred(editing).length} preferred · ${roster.filter(n=>state.pools[editing]?.[n]==='avoid').length} avoided</small>${button('Reset pool','reset-pool','chip')}</div><div class="chips">${roster.map(n=>{let s=state.pools[editing]?.[n];return button(`${s==='preferred'?'★ ':s==='avoid'?'⊘ ':''}${E(n)}`,'pref-legend',`chip ${s==='preferred'?'on':s==='avoid'?'ban':''}`,n)}).join('')}</div></section><section class="panel stack"><h3>Data & freshness</h3><div class="row spread"><small>Balance ledger</small><b>Dec 4, 2026</b></div><div class="row spread"><small>Latest legend hotfix in ledger</small><b>Nov 25, 2026</b></div><div class="row spread"><small>Roster / history</small><b>${roster.length} / ${ledger.events.length} entries</b></div><p class="notice">Beta: patch-informed heuristics, partial numerical validation. No live meta rankings or API integration. Manual map and bans. Balance updates require a new app build.</p><a href="https://www.ea.com/games/apex-legends/apex-legends/news/cipher-patch-notes" target="_blank" rel="noopener">Official Cipher patch notes ↗</a><a href="https://forums.ea.com/category/apex-legends-en/blog/apex-legends-game-info-hub-en" target="_blank" rel="noopener">Official hotfixes ↗</a><a href="https://apexlegendsstatus.com/current-map" target="_blank" rel="noopener">Check live map rotation ↗</a><small>${saved?'Local storage available.':'Storage unavailable; preferences may not survive reload.'}</small></section><footer class="hint">Unofficial fan companion. Not affiliated with EA or Respawn. No game client integration.</footer>`;}
+function changeMode(m){state.mode=m;drop='';result=null;focus='';search='';state.bans=[];}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,v=b.dataset.value,c=cfg();switch(a){case'mode':changeMode(v);break;case'tab':state.tab=v;break;case'roll-drop':rollDrop();break;case'visit-drop':if(drop)state.visited[vk(drop)]=true;break;case'focus':{let f=solo()?['Communicate useful information early.','Rotate before the ring forces your hand.','Disengage before a third party arrives.','Play around your teammates.']:['Agree on rotations before leaving a POI.','Stay within supporting distance.','Include the third teammate in decisions.','Call commits and disengagements clearly.'];let t=f.filter(x=>x!==focus);focus=t[Math.floor(Math.random()*t.length)];break}case'method':c.method=v;result=null;break;case'roll-pair':rollPair();break;case'edit-pools':state.tab='Settings';break;case'edit-person':editing=v==='You'?'you':'cousin';break;case'pref-legend':{let p=state.pools[editing], s=p[v];if(s==='avoid')delete p[v];else p[v]=s==='preferred'?'avoid':'preferred';result=null;break}case'reset-pool':state.pools[editing]={};result=null;break;case'ban':state.bans=state.bans.includes(v)?state.bans.filter(n=>n!==v):[...state.bans,v];for(const k of ['you','cousin'])if(state.bans.includes(c[k]))c[k]='Auto';for(const k of ['t1','t2'])if(state.bans.includes(c[k]))c[k]='Unknown';result=null;break;case'clear-bans':state.bans=[];result=null;break;case'poi-fav':case'poi-avoid':{let k=pk(v), s=a==='poi-fav'?'favorite':'avoid';if(state.prefs[k]===s)delete state.prefs[k];else state.prefs[k]=s;drop='';break}case'poi-visit':state.visited[vk(v)]=!state.visited[vk(v)];break;default:return}render();if(a==='roll-pair'&&result)document.getElementById('composition-result')?.scrollIntoView({block:'start',behavior:'smooth'});});
+document.addEventListener('change',e=>{let k=e.target.dataset.change;if(!k)return;let v=e.target.value;if(k==='map'){state.maps[state.mode]=v;drop='';search=''}else if(k==='drop-pool'){cfg().pool=v;drop=''}else{cfg()[k]=v;result=null}render()});document.addEventListener('input',e=>{if(e.target.id==='poi-search'){search=e.target.value;document.getElementById('poi-list').innerHTML=poiRows()}});
+render();if(location.protocol.startsWith('http')&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
